@@ -20,8 +20,8 @@ app.post("/generate", async (req, res) => {
 	}
 
 	try {
-		const filePath = generateFile(language, code);
-		const inputFilePath = generateInputFile("txt", input);
+		const filePath = await generateFile(language, code);
+		const inputFilePath = await generateInputFile("txt", input);
 		const result = await executeCpp(filePath, inputFilePath);
 		return res.json(result);
 	} catch (error) {
